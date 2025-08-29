@@ -1,0 +1,21 @@
+examples/tflm_micro_speech/CMakeFiles/tflm_micro_speech.dir/__/__/third_party/tflite-micro/tensorflow/lite/micro/examples/micro_speech/feature_provider.cc.obj: \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/micro/examples/micro_speech/feature_provider.cc \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/micro/examples/micro_speech/feature_provider.h \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/c/common.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/lib/gcc/arm-none-eabi/9.3.1/include/stdbool.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/lib/gcc/arm-none-eabi/9.3.1/include/stddef.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/lib/gcc/arm-none-eabi/9.3.1/include/stdint.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/lib/gcc/arm-none-eabi/9.3.1/include/stdint-gcc.h \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/c/c_api_types.h \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/micro/micro_error_reporter.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/arm-none-eabi/include/c++/9.3.1/cstdarg \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/arm-none-eabi/include/c++/9.3.1/arm-none-eabi/thumb/v7e-m+dp/hard/bits/c++config.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/arm-none-eabi/include/c++/9.3.1/arm-none-eabi/thumb/v7e-m+dp/hard/bits/os_defines.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/arm-none-eabi/include/c++/9.3.1/arm-none-eabi/thumb/v7e-m+dp/hard/bits/cpu_defines.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/arm-none-eabi/include/c++/9.3.1/pstl/pstl_config.h \
+ /home/seongjin/coralmicro/third_party/toolchain-linux/gcc-arm-none-eabi-9-2020-q2-update/lib/gcc/arm-none-eabi/9.3.1/include/stdarg.h \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/core/api/error_reporter.h \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/micro/compatibility.h \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/micro/examples/micro_speech/audio_provider.h \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/micro/examples/micro_speech/micro_features/micro_features_generator.h \
+ /home/seongjin/coralmicro/third_party/tflite-micro/tensorflow/lite/micro/examples/micro_speech/micro_features/micro_model_settings.h

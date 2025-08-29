@@ -59,6 +59,7 @@ class EdgeTpuPackage {
                  const platforms::darwinn::Executable* parameter_caching_exe) {
     inference_ = std::make_unique<EdgeTpuExecutable>(inference_exe);
     if (parameter_caching_exe) {
+      printf("parmeter caching object is nullptr\n"); // one time execute in CustomOpInit
       parameter_caching_ =
           std::make_unique<EdgeTpuExecutable>(parameter_caching_exe);
     }

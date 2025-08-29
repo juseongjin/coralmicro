@@ -7,6 +7,11 @@
 /docs/_build
 /third_party/arduino-cli
 /third_party/toolchain-*
+/models/tpu/*
+/models/edgetpu/*
+/models/bert_practical/*
+/models/mcu/*
+
 .DS_Store
 .gdb_history
 __pycache__

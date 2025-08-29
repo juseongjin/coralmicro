@@ -1,0 +1,1 @@
+apps/bert/mobilebert_qa_input.raw;models/bert_practical/mobilebert_qa_squad_int8_static_edgetpu.tflite

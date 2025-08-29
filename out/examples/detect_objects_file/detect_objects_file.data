@@ -1,0 +1,1 @@
+examples/detect_objects_file/cat_300x300.rgb;models/tf2_ssd_mobilenet_v2_coco17_ptq_edgetpu.tflite

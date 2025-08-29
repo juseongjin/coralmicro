@@ -25,6 +25,8 @@
 #include "third_party/flatbuffers/include/flatbuffers/flexbuffers.h"
 #include "third_party/nxp/rt1176-sdk/components/osa/fsl_os_abstraction.h"
 
+#include "libs/base/timer.h"
+
 namespace coralmicro {
 namespace {
 constexpr char kKeyVersion[] = "1";
@@ -166,14 +168,20 @@ EdgeTpuPackage* EdgeTpuManager::RegisterPackage(const char* package_content,
 TfLiteStatus EdgeTpuManager::Invoke(EdgeTpuPackage* package,
                                     TfLiteContext* context, TfLiteNode* node) {
   MutexLock lock(mutex_);
+  uint64_t start = coralmicro::TimerMillis();
   if (package->parameter_caching_exe()) {
+    printf("package is not nullptr\n");
     auto token = package->parameter_caching_exe()->ParameterCachingToken();
     if (token != current_parameter_caching_token_) {
+      printf("token != current_param_caching_token_\n");
       cached_packages_.fill(nullptr);
       package->parameter_caching_exe()->Invoke(tpu_driver_, context, node);
+      uint64_t latency_ms = (coralmicro::TimerMillis() - start);
+      printf("TPU's additional %ld ms\n", latency_ms);
       current_parameter_caching_token_ = token;
       cached_packages_[0] = package;
     } else {
+      printf("token == current_param_caching_token_\n");
       for (auto& cached_package : cached_packages_) {
         if (cached_package == package) {
           break;
@@ -184,6 +192,7 @@ TfLiteStatus EdgeTpuManager::Invoke(EdgeTpuPackage* package,
       }
     }
   } else {
+    printf("package is nullptr\n");
     current_parameter_caching_token_ = 0;
   }
 

@@ -17,6 +17,7 @@
 #include "libs/tpu/edgetpu_executable.h"
 
 #include "tensorflow/lite/micro/kernels/kernel_util.h"
+#include "libs/base/timer.h"
 
 namespace {
 int TensorDataTypeSize(platforms::darwinn::DataType data_type) {
@@ -71,9 +72,13 @@ EdgeTpuExecutable::~EdgeTpuExecutable() {
 TfLiteStatus EdgeTpuExecutable::Invoke(const TpuDriver& tpu_driver,
                                        TfLiteContext* context,
                                        TfLiteNode* node) {
+  uint64_t start = coralmicro::TimerMillis();                                    
   const TfLiteEvalTensor* input_tensor =
       tflite::micro::GetEvalInput(context, node, 0);
   const int input_size = tflite::micro::GetTensorShape(input_tensor).FlatSize();
+  printf("(TPU) Input: type=%d, dims=%d %d %d %d\n",
+    input_tensor->type, input_tensor->dims->data[0], input_tensor->dims->data[1],
+    input_tensor->dims->data[2], input_tensor->dims->data[3]);
   if (!input_tensor) {
     return kTfLiteError;
   }
@@ -84,17 +89,22 @@ TfLiteStatus EdgeTpuExecutable::Invoke(const TpuDriver& tpu_driver,
   int32_t ins_idx;
   const flatbuffers::Vector<uint8_t>* bitstream;
 
+  auto vec = (executable_->dma_hints()->hints());
+  printf("hits size: %d\n", vec->size());
   for (const auto* hint : *(executable_->dma_hints()->hints())) {
     switch (hint->any_hint_type()) {
       case platforms::darwinn::AnyHint_DmaDescriptorHint:
+        printf("AnyHint_DmaDescriptorHint\n");
         dma_hint = hint->any_hint_as_DmaDescriptorHint();
         switch (dma_hint->meta()->desc()) {
           case platforms::darwinn::Description_BASE_ADDRESS_PARAMETER:
+            printf("Description_BASE_ADDRESS_PARAMETER\n");
             RETURN_IF_ERROR(tpu_driver.SendParameters(
                 executable_->parameters()->data() + dma_hint->offset_in_bytes(),
                 dma_hint->size_in_bytes()));
             break;
           case platforms::darwinn::Description_BASE_ADDRESS_INPUT_ACTIVATION:
+            printf("Description_BASE_ADDRESS_INPUT_ACTIVATION\n");
             name = dma_hint->meta()->name()->c_str();
             if (executable_->input_layers()) {
               for (const auto* input_layer : *(executable_->input_layers())) {
@@ -114,6 +124,7 @@ TfLiteStatus EdgeTpuExecutable::Invoke(const TpuDriver& tpu_driver,
                 dma_hint->size_in_bytes()));
             break;
           case platforms::darwinn::Description_BASE_ADDRESS_OUTPUT_ACTIVATION:
+            printf("Description_BASE_ADDRESS_OUTPUT_ACTIVATION\n");
             name = dma_hint->meta()->name()->c_str();
             if (output_layers_.find(name) == output_layers_.end()) {
               printf("Executable does not have output layer %s\r\n", name);
@@ -128,6 +139,7 @@ TfLiteStatus EdgeTpuExecutable::Invoke(const TpuDriver& tpu_driver,
         }
         break;
       case platforms::darwinn::AnyHint_InstructionHint:
+        printf("AnyHint_InstructionHint\n");
         ins_idx =
             hint->any_hint_as_InstructionHint()->instruction_chunk_index();
         bitstream =
@@ -136,18 +148,28 @@ TfLiteStatus EdgeTpuExecutable::Invoke(const TpuDriver& tpu_driver,
             tpu_driver.SendInstructions(bitstream->data(), bitstream->size()));
         break;
       default:
+        printf("Break\n");
         break;
     }
   }
-
+  uint64_t latency_ms = (coralmicro::TimerMillis() - start);
+  printf("TPU's additional %ld ms\n", latency_ms);
+  
+  start = coralmicro::TimerMillis();
   tpu_driver.ReadEvent();
-
-  if (!output_layers_.empty()) {
+  latency_ms = (coralmicro::TimerMillis() - start);
+  printf("TPU's additional %ld ms\n", latency_ms);
+  
+  start = coralmicro::TimerMillis();
+  if (!output_layers_.empty()) {    
     for (int i = 0; i < node->outputs->size; ++i) {
       const TfLiteEvalTensor* output_tensor =
           tflite::micro::GetEvalOutput(context, node, i);
       const int output_size =
           tflite::micro::GetTensorShape(output_tensor).FlatSize();
+      printf("(TPU) Output: type=%d, dims=%d %d %d %d\n",
+        output_tensor->type, output_tensor->dims->data[0], output_tensor->dims->data[1],
+        output_tensor->dims->data[2], output_tensor->dims->data[3]);
       if (!output_tensor) {
         return kTfLiteError;
       }
@@ -163,7 +185,8 @@ TfLiteStatus EdgeTpuExecutable::Invoke(const TpuDriver& tpu_driver,
                                             output_size);
     }
   }
-
+  latency_ms = (coralmicro::TimerMillis() - start);
+  printf("TPU's additional %ld ms\n", latency_ms);
   return kTfLiteOk;
 }
 

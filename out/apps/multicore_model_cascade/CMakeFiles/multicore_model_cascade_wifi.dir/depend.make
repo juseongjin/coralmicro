@@ -1,0 +1,2 @@
+# Empty dependencies file for multicore_model_cascade_wifi.
+# This may be replaced when dependencies are built.
