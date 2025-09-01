@@ -50,7 +50,8 @@ STATIC_TENSOR_ARENA_IN_SDRAM(tensor_arena1, kTensorArenaSize1);
 constexpr char kModelPath[] =
     // "/models/mcu/efficientnet-edgetpu-S_quant.tflite";
     // "/models/mcu/efficientnet-edgetpu-S_quant.tflite";
-    "/models/mobilenet_v1_1.0_224_quant.tflite";
+    // "/models/mobilenet_v1_1.0_224_quant.tflite";
+    "/models/mobilenet_v2_1.0_224_quant.tflite";
     // "/models/person_detect_model.tflite";
     // "/models/mcunet-320kb-1mb_imagenet.tflite";
 

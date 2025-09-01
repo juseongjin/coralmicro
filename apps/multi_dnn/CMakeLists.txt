@@ -29,7 +29,8 @@ add_executable_m7(multi_dnn
     # ${PROJECT_SOURCE_DIR}/models/tpu/efficientnet-edgetpu-S_quant_edgetpu.tflite
     
     ${PROJECT_SOURCE_DIR}/models/banana_int8_224_1.raw
-    ${PROJECT_SOURCE_DIR}/models/mobilenet_v1_1.0_224_quant.tflite
+    # ${PROJECT_SOURCE_DIR}/models/mobilenet_v1_1.0_224_quant.tflite
+    ${PROJECT_SOURCE_DIR}/models/mobilenet_v2_1.0_224_quant.tflite
     # ${PROJECT_SOURCE_DIR}/models/mobilenet_v1_1.0_224_quant_edgetpu.tflite # new
 )
 

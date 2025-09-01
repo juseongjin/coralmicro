@@ -18,5 +18,4 @@ __pycache__
 *.spec
 *.swp
 
-third_party/tflite-micro.tar.gz
 models/bert_practical.tar.xz
